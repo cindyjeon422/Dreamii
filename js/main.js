@@ -1,0 +1,51 @@
+import { state, populateFromRoom, getSavedRoomCode } from './state.js';
+import { showScreen } from './router.js';
+import { fetchRoom, subscribeToRoom, isOwnWrite } from './db.js';
+
+import './components/confirm.js';
+import './components/celebrate.js';
+
+import { init as initRoom }                                   from './screens/room.js';
+import { init as initOnboarding }                             from './screens/onboarding.js';
+import { init as initDream }                                  from './screens/dream-setup.js';
+import { init as initGoals }                                  from './screens/goals-menu.js';
+import { init as initDashboard, render as renderDashboard }  from './screens/dashboard.js';
+import { init as initSavings }                                from './sheets/savings.js';
+import { init as initExpense }                                from './sheets/expense.js';
+import { init as initGoalEditor }                             from './sheets/goal-editor.js';
+import { init as initSettings }                               from './sheets/settings.js';
+
+initRoom(); initDashboard(); initGoals(); initOnboarding(); initDream();
+initSavings(); initExpense(); initGoalEditor(); initSettings();
+
+const savedCode = getSavedRoomCode();
+if (savedCode) {
+  try {
+    const roomData = await fetchRoom(savedCode);
+    populateFromRoom(roomData);
+    setupRealtime();
+    boot();
+  } catch {
+    showScreen('room');
+  }
+} else {
+  showScreen('room');
+}
+
+function boot() {
+  if (!state.nicknameA || !state.nicknameB) showScreen('onboarding');
+  else if (!state.goals.length) showScreen('dream');
+  else { showScreen('main'); renderDashboard(); }
+}
+
+function setupRealtime() {
+  if (!state.roomId) return;
+  subscribeToRoom(state.roomId, async () => {
+    if (isOwnWrite()) return;
+    try {
+      const roomData = await fetchRoom(state.roomCode);
+      populateFromRoom(roomData);
+      document.dispatchEvent(new CustomEvent('dreamii:refresh'));
+    } catch (e) { console.error('Realtime refresh failed:', e); }
+  });
+}

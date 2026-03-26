@@ -1,0 +1,424 @@
+/* ====================================================
+   dashboard.css — #screen-main
+   ==================================================== */
+
+/* --- Top Bar --- */
+.top-bar {
+  background: white;
+  padding: 12px 14px 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-shadow: 0 2px 16px rgba(168, 85, 247, 0.1);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.top-bar-icon-btn {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: #F9F7FF; border: none; cursor: pointer;
+  border-radius: 50%; flex-shrink: 0; margin-top: 4px;
+  transition: background 200ms ease;
+}
+.top-bar-icon-btn:hover { background: #EDE9FE; }
+
+.top-bar-center {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 0 8px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.brand-moon    { font-size: 18px; }
+.brand-sparkle { font-size: 14px; color: #A855F7; }
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: #2D1B69;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.dream-meta-label {
+  font-size: 11px;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dream-meta-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #2D1B69;
+  line-height: 1.2;
+}
+
+.dream-meta-target {
+  font-size: 12px;
+  color: #6B7280;
+}
+
+/* Also used in goals screen top bar */
+.top-bar-back {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background: none; border: none; cursor: pointer;
+  border-radius: 50%; flex-shrink: 0;
+  transition: background 200ms ease;
+}
+.top-bar-back:hover { background: rgba(168, 85, 247, 0.08); }
+
+.top-bar-title {
+  font-size: 18px; font-weight: 800;
+  color: #2D1B69;
+}
+
+/* --- Split Area --- */
+.split-area { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+
+/* --- Side Panels --- */
+.side-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 12px 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.side-a { background: linear-gradient(160deg, #FFE4EF 0%, #FFD0E4 100%); }
+.side-b { background: linear-gradient(160deg, #E4EDFF 0%, #D0DCFF 100%); }
+
+/* Panel top row: name + FAB */
+.side-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+.side-nickname {
+  font-size: 16px; font-weight: 800;
+  color: #2D1B69;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* --- FAB --- */
+.fab {
+  width: 38px; height: 38px;
+  border: none; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: transform 100ms ease, filter 150ms ease;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.fab-pink { background: linear-gradient(135deg, #FF69B4, #F040A0); }
+.fab-blue { background: linear-gradient(135deg, #6C8EF5, #4361D8); }
+.fab:hover  { filter: brightness(1.08); transform: scale(1.06); }
+.fab:active { transform: scale(0.94); }
+.fab:focus-visible { outline: 3px solid rgba(168,85,247,0.5); outline-offset: 2px; }
+
+/* --- My Savings Card --- */
+.savings-card {
+  border-radius: 16px;
+  padding: 12px 14px 10px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.savings-card-a { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(8px); }
+.savings-card-b { background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(8px); }
+
+.savings-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.savings-amount {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.savings-goal {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  margin-bottom: 6px;
+}
+
+.side-progress-track {
+  height: 5px;
+  background: rgba(0,0,0,0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.side-progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 500ms ease-out;
+}
+.side-progress-pink { background: linear-gradient(90deg, #FF69B4, #F040A0); }
+.side-progress-blue { background: linear-gradient(90deg, #6C8EF5, #4361D8); }
+
+/* --- Recent Savings Header --- */
+.recent-header {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.recent-icon  { font-size: 13px; font-weight: 700; }
+.recent-label { font-size: 12px; font-weight: 700; }
+
+/* --- Log List --- */
+.log-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: var(--sp-2);
+  -webkit-overflow-scrolling: touch;
+}
+.log-list::-webkit-scrollbar { width: 0; }
+
+.empty-state {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex: 1; text-align: center; padding: var(--sp-3);
+}
+.empty-state.hidden { display: none; }
+.empty-msg { font-size: 13px; color: rgba(45,27,105,0.4); font-weight: 600; }
+.empty-sub { font-size: 11px; color: rgba(45,27,105,0.28); margin-top: 3px; }
+
+/* --- Log Card --- */
+.log-card {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 12px;
+  padding: 10px 12px;
+  min-height: 48px;
+  box-shadow: 0 1px 6px rgba(45,27,105,0.07);
+  position: relative;
+  overflow: hidden;
+  animation: cardAdd 220ms ease-out;
+}
+@keyframes cardAdd {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.log-card:hover  { box-shadow: 0 3px 10px rgba(45,27,105,0.12); }
+.log-card:active { transform: scale(0.98); opacity: 0.9; }
+.log-card.expense { background: rgba(255, 220, 180, 0.45); }
+
+.log-card-top    { display: flex; justify-content: space-between; align-items: center; }
+.log-card-date   { font-size: 11px; color: rgba(45,27,105,0.45); }
+
+.log-card-amount { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+.log-card-amount.pink          { color: var(--pink-dark); }
+.log-card-amount.blue          { color: var(--blue-dark); }
+.log-card-amount.expense-amount { color: #9CA3AF; }
+
+.log-card-memo {
+  font-size: 11px; color: rgba(45,27,105,0.5);
+  margin-top: 2px; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+
+.log-card-delete {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 0;
+  background: #FF6B6B; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 12px; font-weight: 700;
+  border-radius: 0 12px 12px 0;
+  overflow: hidden; transition: width 200ms ease; cursor: pointer; border: none;
+}
+.log-card.swiped .log-card-delete { width: 64px; }
+
+/* ============================================
+   Combined Progress Section
+   ============================================ */
+.merged-area {
+  background: linear-gradient(160deg, #F3EEFF 0%, #EAF0FF 100%);
+  border-radius: 24px 24px 0 0;
+  padding: 16px 16px 20px;
+  box-shadow: 0 -6px 24px rgba(168, 85, 247, 0.12);
+  flex-shrink: 0;
+  z-index: 5;
+}
+
+.combined-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #2D1B69;
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 0.2px;
+}
+
+/* Progress row: circular + bar */
+.progress-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Circular progress */
+.cprogress-wrap {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.cprogress-svg {
+  width: 52px;
+  height: 52px;
+}
+
+.cprogress-pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  color: #7C3AED;
+}
+
+/* Linear progress bar column */
+.progress-bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.progress-track {
+  height: 12px;
+  border-radius: var(--radius-full);
+  background: rgba(255,255,255,0.7);
+  overflow: hidden;
+  box-shadow: inset 0 1px 3px rgba(168,85,247,0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, #FF69B4 0%, #A855F7 100%);
+  width: 0%;
+  transition: width 600ms ease-out;
+}
+
+.progress-hint {
+  font-size: 11px;
+  color: #9CA3AF;
+  font-weight: 600;
+}
+
+/* --- Stat Cards row --- */
+.stat-cards {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-card {
+  flex: 1;
+  background: white;
+  border-radius: 14px;
+  padding: 10px 10px 9px;
+  box-shadow: 0 2px 10px rgba(168, 85, 247, 0.08);
+  text-align: center;
+  min-width: 0;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #9CA3AF;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.stat-icon { font-size: 11px; }
+
+.stat-value {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: #2D1B69;
+}
+
+.pink-stat    { color: var(--pink-dark); }
+.expense-stat { color: #EF4444; }
+.green-stat   { color: var(--green); }
+
+/* Add Expense button */
+.merged-actions { display: flex; justify-content: center; }
+
+.btn-add-expense {
+  height: 44px;
+  padding: 0 24px;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  background: linear-gradient(90deg, #FF69B4 0%, #A855F7 100%);
+  box-shadow: 0 4px 16px rgba(168, 85, 247, 0.35);
+  cursor: pointer;
+  transition: opacity 150ms ease, transform 100ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-add-expense:hover  { opacity: 0.92; }
+.btn-add-expense:active { transform: scale(0.96); }
+
+/* --- Responsive --- */
+@media (min-width: 430px) {
+  .savings-amount { font-size: 24px; }
+}
+
+@media (min-width: 768px) {
+  .brand-name    { font-size: 28px; }
+  .savings-amount { font-size: 26px; }
+  .stat-value    { font-size: 16px; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .merged-area   { padding: 10px 16px 12px; }
+  .combined-title { margin-bottom: 8px; font-size: 13px; }
+  .stat-value    { font-size: 13px; }
+}

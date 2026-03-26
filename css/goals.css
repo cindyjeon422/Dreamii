@@ -1,0 +1,88 @@
+/* ====================================================
+   goals.css — #screen-goals, goal cards
+   ==================================================== */
+
+#screen-goals .top-bar { justify-content: space-between; }
+#screen-goals .top-bar .top-bar-title { max-width: unset; }
+
+.goals-scroll {
+  flex: 1; overflow-y: auto;
+  padding: var(--sp-4); background: var(--bg-secondary);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+}
+
+.goals-list { display: flex; flex-direction: column; gap: var(--sp-3); }
+
+/* --- Goal Card --- */
+.goal-card {
+  background: var(--surface); border-radius: var(--radius-md);
+  padding: var(--sp-4); box-shadow: 0 2px 12px rgba(61,44,78,0.07);
+  border: 2px solid transparent; cursor: pointer;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 100ms ease;
+  animation: cardAdd 250ms ease-out;
+}
+.goal-card:hover       { box-shadow: 0 4px 16px rgba(61,44,78,0.12); transform: translateY(-1px); }
+.goal-card:active      { transform: scale(0.99); }
+.goal-card-active      { border-color: var(--border-focus); box-shadow: 0 4px 20px rgba(179,157,219,0.3); }
+
+.goal-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--sp-2); }
+.goal-card-title-row { display: flex; align-items: center; gap: var(--sp-2); flex: 1; min-width: 0; }
+
+.goal-card-name {
+  font-size: 17px; font-weight: 700; color: var(--text-primary);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.goal-card-badge {
+  font-size: 11px; font-weight: 700; color: var(--border-focus);
+  background: rgba(179,157,219,0.2); border-radius: var(--radius-full);
+  padding: 2px 8px; flex-shrink: 0;
+}
+
+.goal-card-edit-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; padding: 4px; border-radius: 8px;
+  transition: background 200ms ease; flex-shrink: 0;
+}
+.goal-card-edit-btn:hover { background: var(--bg-secondary); }
+
+.goal-card-amounts { display: flex; align-items: baseline; gap: 4px; margin-bottom: var(--sp-2); }
+.goal-card-saved   { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--text-primary); }
+.goal-card-target  { font-size: 13px; color: var(--text-secondary); }
+.goal-card-pct     { font-size: 13px; font-weight: 600; color: var(--border-focus); margin-left: auto; }
+
+.goal-card-progress-track {
+  height: 8px; background: var(--border-default);
+  border-radius: var(--radius-full); overflow: hidden; margin-bottom: var(--sp-3);
+}
+.goal-card-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #F4A0B5, #B39DDB, #89C4F4);
+  border-radius: var(--radius-full); transition: width 600ms ease-out;
+}
+
+.goal-card-users { display: flex; flex-direction: column; gap: 4px; }
+
+.goal-card-user { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; }
+.goal-card-user-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pink-dot { background: var(--pink-accent); }
+.blue-dot { background: var(--blue-accent); }
+
+.goal-card-user-name   { color: var(--text-secondary); flex-shrink: 0; }
+.goal-card-user-amount { font-family: var(--font-mono); font-weight: 600; }
+.goal-card-user-goal   { color: var(--text-disabled); font-size: 11px; }
+
+/* --- Add Goal Button --- */
+.btn-add-goal-full {
+  height: 52px;
+  border: 2px dashed var(--border-default); border-radius: var(--radius-md);
+  background: rgba(255,255,255,0.5); color: var(--text-secondary);
+  font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease;
+  margin-top: var(--sp-2);
+}
+.btn-add-goal-full:hover {
+  border-color: var(--border-focus);
+  background: rgba(179,157,219,0.1);
+  color: var(--border-focus);
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dreamii</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/onboarding.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+<body>
+
+  <!-- ==================== ROOM SCREEN ==================== -->
+  <div id="screen-room" class="screen active">
+    <span class="bg-deco deco-tl">☁️</span>
+    <span class="bg-deco deco-tr">🌙</span>
+    <span class="bg-deco deco-bl">✦</span>
+    <span class="bg-deco deco-br">☁️</span>
+    <span class="bg-deco deco-mid-l">✨</span>
+
+    <div class="onboarding-card">
+      <div class="card-brand">
+        <span>🌙</span>
+        <h1 class="brand-title">Dreamii</h1>
+        <span>✦</span>
+      </div>
+      <p class="card-subtitle">Save together, dream together</p>
+
+      <!-- Join/Create -->
+      <div id="room-join-section">
+        <div class="card-icon-wrap">🔗</div>
+        <h2 class="card-heading">Connect with your partner</h2>
+        <div class="card-form">
+          <div class="input-group">
+            <label class="input-label" for="room-code-input">Have a room code?</label>
+            <input type="text" id="room-code-input" class="text-input" placeholder="Enter code (e.g. ABC123)" maxlength="8" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:0.15em;text-align:center;font-weight:700">
+          </div>
+          <button id="btn-join-room" class="btn-gradient" disabled>Join Room</button>
+          <div class="room-divider"><span>or</span></div>
+          <button id="btn-create-room" class="btn-outline">Create New Room</button>
+          <p class="room-error hidden" id="room-error">Room not found. Check the code and try again.</p>
+        </div>
+      </div>
+
+      <!-- Code display (after create) -->
+      <div id="room-code-display" class="hidden">
+        <div class="card-icon-wrap">✅</div>
+        <h2 class="card-heading">Room Created!</h2>
+        <p class="card-subtitle" style="margin-bottom:16px">Share this code with your partner</p>
+        <div class="card-form">
+          <div class="room-code-box">
+            <span class="room-code-text" id="generated-code">------</span>
+            <button class="btn-copy" id="btn-copy-code">Copy</button>
+          </div>
+          <button id="btn-room-continue" class="btn-gradient">Continue →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ONBOARDING ==================== -->
+  <div id="screen-onboarding" class="screen">
+    <!-- Floating background decorations -->
+    <span class="bg-deco deco-tl">☁️</span>
+    <span class="bg-deco deco-tr">🌙</span>
+    <span class="bg-deco deco-bl">✦</span>
+    <span class="bg-deco deco-br">☁️</span>
+    <span class="bg-deco deco-mid-l">✨</span>
+
+    <div class="onboarding-card">
+      <div class="card-brand">
+        <span>🌙</span>
+        <h1 class="brand-title">Dreamii</h1>
+        <span>✦</span>
+      </div>
+      <p class="card-subtitle">Save together, dream together</p>
+
+      <div class="card-icon-wrap">💜</div>
+      <h2 class="card-heading">Who's saving together?</h2>
+
+      <div class="card-form">
+        <div class="input-group">
+          <label class="input-label" for="nickname-a">Person 1 (Pink side)</label>
+          <input type="text" id="nickname-a" class="text-input input-pink" placeholder="Nickname" maxlength="10">
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="nickname-b">Person 2 (Blue side)</label>
+          <input type="text" id="nickname-b" class="text-input input-blue" placeholder="Nickname" maxlength="10">
+        </div>
+        <button id="btn-next-dream" class="btn-gradient" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DREAM SETUP ==================== -->
+  <div id="screen-dream" class="screen">
+    <span class="bg-deco deco-tl">☁️</span>
+    <span class="bg-deco deco-tr">🌙</span>
+    <span class="bg-deco deco-bl">✦</span>
+    <span class="bg-deco deco-br">☁️</span>
+
+    <div class="onboarding-card">
+      <div class="card-brand">
+        <span>🌙</span>
+        <h1 class="brand-title">Dreamii</h1>
+        <span>✦</span>
+      </div>
+      <p class="card-subtitle">Save together, dream together</p>
+
+      <div class="card-icon-wrap">✦</div>
+      <h2 class="card-heading">What's your dream?</h2>
+
+      <div class="card-form">
+        <div class="input-group">
+          <label class="input-label" for="dream-name">Dream Name</label>
+          <input type="text" id="dream-name" class="text-input" placeholder="e.g. Jeju Trip 🏝️" maxlength="30">
+        </div>
+        <div class="input-group">
+          <label class="input-label" for="dream-total-amount">Total Target Amount ($)</label>
+          <input type="text" id="dream-total-amount" class="text-input" placeholder="e.g. 5000" inputmode="numeric">
+        </div>
+        <div class="input-group">
+          <label class="input-label" id="dream-goal-a-label">My Target Amount ($)</label>
+          <input type="text" id="dream-goal-a" class="text-input input-pink" placeholder="e.g. 2000" inputmode="numeric">
+          <span class="goal-b-hint" id="dream-goal-b-hint">Partner's target: TBD</span>
+        </div>
+        <div class="dream-btn-row">
+          <button type="button" class="btn-outline" id="btn-back-dream">Back</button>
+          <button id="btn-start" class="btn-gradient" disabled>Start Saving!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== GOALS MENU ==================== -->
+  <div id="screen-goals" class="screen">
+    <header class="top-bar">
+      <button class="top-bar-back" id="btn-goals-back" aria-label="Back">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3D2C4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+      </button>
+      <h2 class="top-bar-title">My Dreams ✨</h2>
+      <div style="width:40px"></div>
+    </header>
+    <div class="goals-scroll">
+      <div class="goals-list" id="goals-list"></div>
+      <button class="btn-add-goal-full" id="btn-add-goal">+ Add New Dream</button>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN DASHBOARD ==================== -->
+  <div id="screen-main" class="screen">
+
+    <!-- Top Bar: Brand + Dream Info -->
+    <header class="top-bar">
+      <button class="top-bar-icon-btn" id="btn-goto-goals" aria-label="Goals list">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="10"/><polyline points="6 4 10 8 6 12"/>
+          <line x1="8" y1="12" x2="16" y2="12"/>
+        </svg>
+      </button>
+      <div class="top-bar-center">
+        <div class="brand-row">
+          <span class="brand-moon">🌙</span>
+          <span class="brand-name">Dreamii</span>
+          <span class="brand-sparkle">✦</span>
+        </div>
+        <p class="dream-meta-label">Our Dream</p>
+        <h2 class="dream-meta-name" id="top-dream-name">Dream</h2>
+        <p class="dream-meta-target" id="top-dream-target">Target: $0</p>
+      </div>
+      <button class="top-bar-icon-btn" id="btn-settings" aria-label="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.32 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Split Area -->
+    <div class="split-area">
+
+      <!-- Side A (Pink) -->
+      <div class="side-panel side-a">
+        <div class="side-panel-top">
+          <h2 class="side-nickname" id="side-a-name">Person A</h2>
+          <button class="fab fab-pink" id="fab-a" aria-label="Add savings">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+              <line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="savings-card savings-card-a">
+          <p class="savings-label">My Savings</p>
+          <p class="savings-amount pink-amount" id="side-a-total">$0</p>
+          <p class="savings-goal pink-goal" id="side-a-goal">/ $0</p>
+          <div class="side-progress-track">
+            <div class="side-progress-fill side-progress-pink" id="side-a-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="recent-header">
+          <span class="recent-icon pink-text">↗</span>
+          <span class="recent-label pink-text">Recent Savings</span>
+        </div>
+        <div class="log-list" id="log-list-a" role="list">
+          <div class="empty-state" id="empty-a">
+            <p class="empty-msg">No savings yet</p>
+            <p class="empty-sub">Tap + to add your first saving</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Side B (Blue) -->
+      <div class="side-panel side-b">
+        <div class="side-panel-top">
+          <h2 class="side-nickname" id="side-b-name">Person B</h2>
+          <button class="fab fab-blue" id="fab-b" aria-label="Add savings">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+              <line x1="10" y1="4" x2="10" y2="16"/><line x1="4" y1="10" x2="16" y2="10"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="savings-card savings-card-b">
+          <p class="savings-label">My Savings</p>
+          <p class="savings-amount blue-amount" id="side-b-total">$0</p>
+          <p class="savings-goal blue-goal" id="side-b-goal">/ $0</p>
+          <div class="side-progress-track">
+            <div class="side-progress-fill side-progress-blue" id="side-b-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="recent-header">
+          <span class="recent-icon blue-text">↗</span>
+          <span class="recent-label blue-text">Recent Savings</span>
+        </div>
+        <div class="log-list" id="log-list-b" role="list">
+          <div class="empty-state" id="empty-b">
+            <p class="empty-msg">No savings yet</p>
+            <p class="empty-sub">Tap + to add your first saving</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Combined Progress -->
+    <div class="merged-area">
+      <h3 class="combined-title">
+        <span>✨</span> Combined Progress <span>✨</span>
+      </h3>
+
+      <div class="progress-section">
+        <!-- Circular progress indicator -->
+        <div class="cprogress-wrap">
+          <svg class="cprogress-svg" viewBox="0 0 48 48">
+            <defs>
+              <linearGradient id="cpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FF69B4"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <circle cx="24" cy="24" r="20" fill="none" stroke="#EDE9FE" stroke-width="4"/>
+            <circle cx="24" cy="24" r="20" fill="none"
+                    stroke="url(#cpGrad)" stroke-width="4"
+                    stroke-dasharray="125.66" stroke-dashoffset="125.66"
+                    stroke-linecap="round" id="cprogress-circle"
+                    transform="rotate(-90 24 24)"/>
+          </svg>
+          <span class="cprogress-pct" id="merged-percent">0%</span>
+        </div>
+
+        <!-- Linear progress bar -->
+        <div class="progress-bar-col">
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-hint" id="progress-hint"></p>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="stat-cards">
+        <div class="stat-card">
+          <p class="stat-label">Total Saved</p>
+          <p class="stat-value pink-stat" id="stat-total-saved">$0</p>
+        </div>
+        <div class="stat-card stat-card-mid">
+          <p class="stat-label">
+            <span class="stat-icon">🗓️</span> Expenses
+          </p>
+          <p class="stat-value expense-stat" id="stat-expenses">-$0</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">Net Progress</p>
+          <p class="stat-value green-stat" id="stat-net">$0</p>
+        </div>
+      </div>
+
+      <!-- Add Expense FAB -->
+      <div class="merged-actions">
+        <button class="btn-add-expense" id="btn-expense">
+          🗓️ Add Expense
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SHEET: SAVINGS ==================== -->
+  <div class="overlay" id="overlay-savings"></div>
+  <div class="bottom-sheet" id="sheet-savings" role="dialog" aria-label="Add Savings" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title" id="sheet-savings-title">Add Savings</h3>
+    <form id="form-savings" novalidate>
+      <input type="hidden" id="savings-side" value="">
+      <div class="input-group">
+        <label class="input-label" for="savings-amount">Amount *</label>
+        <input type="text" id="savings-amount" class="text-input" placeholder="$ Enter amount" inputmode="numeric" required>
+        <span class="input-error" id="savings-amount-error"></span>
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="savings-date">Date</label>
+        <input type="date" id="savings-date" class="text-input">
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="savings-memo">Memo (optional)</label>
+        <input type="text" id="savings-memo" class="text-input" placeholder="Short note..." maxlength="30">
+      </div>
+      <button type="submit" class="btn-gradient" id="btn-save-savings">Save</button>
+    </form>
+  </div>
+
+  <!-- ==================== SHEET: EXPENSE ==================== -->
+  <div class="overlay" id="overlay-expense"></div>
+  <div class="bottom-sheet" id="sheet-expense" role="dialog" aria-label="Add Expense" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Add Expense</h3>
+    <form id="form-expense" novalidate>
+      <div class="input-group">
+        <label class="input-label" for="expense-amount">Amount *</label>
+        <input type="text" id="expense-amount" class="text-input" placeholder="$ Enter amount" inputmode="numeric" required>
+        <span class="input-error" id="expense-amount-error"></span>
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="expense-date">Date</label>
+        <input type="date" id="expense-date" class="text-input">
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="expense-memo">Memo (optional)</label>
+        <input type="text" id="expense-memo" class="text-input" placeholder="Short note..." maxlength="30">
+      </div>
+      <div class="input-group">
+        <label class="input-label">Who spent it? *</label>
+        <div class="segment-control">
+          <button type="button" class="segment-btn active" data-side="a" id="expense-side-a">Person A</button>
+          <button type="button" class="segment-btn" data-side="b" id="expense-side-b">Person B</button>
+        </div>
+      </div>
+      <button type="submit" class="btn-gradient">Record Expense</button>
+    </form>
+  </div>
+
+  <!-- ==================== SHEET: ADD / EDIT GOAL ==================== -->
+  <div class="overlay" id="overlay-goal"></div>
+  <div class="bottom-sheet" id="sheet-goal" role="dialog" aria-label="Dream Settings" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title" id="sheet-goal-title">Add New Dream</h3>
+    <form id="form-goal" novalidate>
+      <input type="hidden" id="goal-edit-id" value="">
+      <div class="input-group">
+        <label class="input-label" for="goal-name">Dream Name</label>
+        <input type="text" id="goal-name" class="text-input" placeholder="e.g. Jeju Trip 🏝️" maxlength="30">
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="goal-total">Total Target ($)</label>
+        <input type="text" id="goal-total" class="text-input" placeholder="e.g. 5000" inputmode="numeric">
+      </div>
+      <div class="input-group">
+        <label class="input-label" id="goal-amount-a-label">My Target ($)</label>
+        <input type="text" id="goal-amount-a" class="text-input input-pink" placeholder="e.g. 2000" inputmode="numeric">
+        <span class="goal-b-hint" id="goal-amount-b-hint">Partner's target: TBD</span>
+      </div>
+      <button type="submit" class="btn-gradient">Save</button>
+      <button type="button" class="btn-danger hidden" id="btn-delete-goal">Delete this Dream</button>
+    </form>
+  </div>
+
+  <!-- ==================== SHEET: SETTINGS ==================== -->
+  <div class="overlay" id="overlay-settings"></div>
+  <div class="bottom-sheet" id="sheet-settings" role="dialog" aria-label="Settings" aria-modal="true">
+    <div class="sheet-handle"></div>
+    <h3 class="sheet-title">Settings</h3>
+    <form id="form-settings" novalidate>
+      <div class="input-group">
+        <label class="input-label" for="edit-nickname-a">Person A Nickname</label>
+        <input type="text" id="edit-nickname-a" class="text-input input-pink" maxlength="10">
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="edit-nickname-b">Person B Nickname</label>
+        <input type="text" id="edit-nickname-b" class="text-input input-blue" maxlength="10">
+      </div>
+      <button type="submit" class="btn-gradient">Save Settings</button>
+      <button type="button" class="btn-danger" id="btn-reset">Reset All Data</button>
+    </form>
+  </div>
+
+  <!-- ==================== CONFIRM DIALOG ==================== -->
+  <div class="overlay" id="overlay-confirm"></div>
+  <div class="confirm-dialog" id="dialog-confirm">
+    <p class="confirm-msg" id="confirm-msg">Delete this entry?</p>
+    <div class="confirm-actions">
+      <button class="btn-confirm-cancel" id="btn-confirm-cancel">Cancel</button>
+      <button class="btn-confirm-delete" id="btn-confirm-delete">Delete</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

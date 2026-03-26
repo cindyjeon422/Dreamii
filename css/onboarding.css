@@ -1,0 +1,136 @@
+/* ====================================================
+   onboarding.css — #screen-onboarding, #screen-dream
+   ==================================================== */
+
+#screen-room,
+#screen-onboarding,
+#screen-dream {
+  background: linear-gradient(135deg, #FFE4F0 0%, #F0E4FF 55%, #E0EAFF 100%);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Floating background decorations --- */
+.bg-deco {
+  position: absolute;
+  font-size: 48px;
+  opacity: 0.18;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.deco-tl  { top: 6%;  left: 4%;  font-size: 52px; }
+.deco-tr  { top: 10%; right: 8%; font-size: 64px; }
+.deco-bl  { bottom: 14%; left: 10%; font-size: 32px; }
+.deco-br  { bottom: 10%; right: 6%; font-size: 56px; }
+.deco-mid-l { top: 50%; left: 3%; font-size: 28px; transform: translateY(-50%); }
+
+/* --- Onboarding Card --- */
+.onboarding-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.15), 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 36px 32px 32px;
+  width: 90%;
+  max-width: 400px;
+  z-index: 1;
+  text-align: center;
+}
+
+/* --- Brand inside card --- */
+.card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+.brand-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: #2D1B69;
+  letter-spacing: -0.5px;
+}
+
+.card-subtitle {
+  font-size: 14px;
+  color: #9CA3AF;
+  margin-bottom: 24px;
+}
+
+.card-icon-wrap {
+  font-size: 36px;
+  margin-bottom: 10px;
+  line-height: 1;
+}
+
+.card-heading {
+  font-size: 20px;
+  font-weight: 800;
+  color: #2D1B69;
+  margin-bottom: 20px;
+}
+
+/* --- Form inside card --- */
+.card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-align: left;
+}
+
+/* Two-button row (Back + Start) */
+.dream-btn-row {
+  display: flex;
+  gap: 10px;
+}
+
+.dream-btn-row .btn-outline { flex: 1; }
+.dream-btn-row .btn-gradient { flex: 2; }
+
+/* --- Responsive --- */
+@media (min-width: 768px) {
+  .brand-title { font-size: 32px; }
+  .card-heading { font-size: 22px; }
+}
+
+/* Room screen */
+.room-divider {
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-secondary); font-size: 13px; font-weight: 600;
+}
+.room-divider::before, .room-divider::after {
+  content: ''; flex: 1; height: 1px; background: #EDE9FE;
+}
+
+.room-error {
+  font-size: 13px; color: #e85858; text-align: center;
+  font-weight: 600;
+}
+.room-error.hidden { display: none; }
+
+.room-code-box {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: #F5F0FF; border-radius: var(--radius-md);
+  padding: 16px; border: 2px solid #DDD6FE;
+}
+
+.room-code-text {
+  font-family: var(--font-mono); font-size: 28px; font-weight: 700;
+  color: var(--purple-dark); letter-spacing: 0.25em;
+}
+
+.btn-copy {
+  background: white; border: 1.5px solid #DDD6FE;
+  border-radius: var(--radius-sm); padding: 6px 14px;
+  font-size: 13px; font-weight: 700; color: var(--purple-dark);
+  cursor: pointer; transition: background 200ms ease;
+}
+.btn-copy:hover { background: #EDE9FE; }
+
+.hidden { display: none !important; }
