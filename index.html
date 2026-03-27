@@ -29,6 +29,7 @@
     <span class="bg-deco deco-mid-l">✨</span>
 
     <div class="onboarding-card">
+      <button class="how-to-btn" id="btn-how-to" aria-label="How to use">?</button>
       <div class="card-brand">
         <span>🌙</span>
         <h1 class="brand-title sparkles-text">Dreamii</h1>
@@ -423,6 +424,54 @@
       <button class="btn-confirm-cancel" id="btn-confirm-cancel">Cancel</button>
       <button class="btn-confirm-delete" id="btn-confirm-delete">Delete</button>
     </div>
+  </div>
+
+  <!-- ==================== HOW TO USE MODAL ==================== -->
+  <div class="overlay" id="overlay-howto"></div>
+  <div class="howto-modal" id="modal-howto" role="dialog" aria-label="How to use Dreamii" aria-modal="true">
+    <button class="howto-close" id="btn-howto-close" aria-label="Close">✕</button>
+    <div class="howto-header">
+      <span class="howto-emoji">✨</span>
+      <h3 class="howto-title">How to Use Dreamii</h3>
+      <p class="howto-subtitle">saving together is more fun 💕</p>
+    </div>
+    <ol class="howto-steps">
+      <li class="howto-step">
+        <span class="step-icon">🌙</span>
+        <div>
+          <strong>Create a Room</strong>
+          <p>One of you taps <em>"Create New Room"</em> and gets a secret code!</p>
+        </div>
+      </li>
+      <li class="howto-step">
+        <span class="step-icon">💌</span>
+        <div>
+          <strong>Invite your partner</strong>
+          <p>Share the code so your partner can join your room~</p>
+        </div>
+      </li>
+      <li class="howto-step">
+        <span class="step-icon">🎯</span>
+        <div>
+          <strong>Set a dream together</strong>
+          <p>A trip? A home? Anything you're excited about! ✈️🏡</p>
+        </div>
+      </li>
+      <li class="howto-step">
+        <span class="step-icon">💸</span>
+        <div>
+          <strong>Log your savings</strong>
+          <p>Tap <em>+</em> whenever you save money. Every bit counts!</p>
+        </div>
+      </li>
+      <li class="howto-step">
+        <span class="step-icon">📊</span>
+        <div>
+          <strong>Watch it grow together</strong>
+          <p>See both your progress in real time 🥹 you got this!</p>
+        </div>
+      </li>
+    </ol>
   </div>
 
   <script type="module" src="js/main.js"></script>

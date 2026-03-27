@@ -18,6 +18,15 @@ import { init as initSettings }                               from './sheets/set
 
 initRoom(); initDashboard(); initGoals(); initOnboarding(); initDream();
 initSparkles();
+
+// How to Use modal
+const howtoModal  = document.getElementById('modal-howto');
+const howtoOverlay = document.getElementById('overlay-howto');
+const openHowto = () => { howtoModal.classList.add('active'); howtoOverlay.classList.add('active'); };
+const closeHowto = () => { howtoModal.classList.remove('active'); howtoOverlay.classList.remove('active'); };
+document.getElementById('btn-how-to').addEventListener('click', openHowto);
+document.getElementById('btn-howto-close').addEventListener('click', closeHowto);
+howtoOverlay.addEventListener('click', closeHowto);
 initSavings(); initExpense(); initGoalEditor(); initSettings();
 
 const savedCode = getSavedRoomCode();

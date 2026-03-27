@@ -99,6 +99,129 @@
   .card-heading { font-size: 22px; }
 }
 
+/* --- How to Use Button --- */
+.onboarding-card { position: relative; }
+
+.how-to-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #DDD6FE;
+  background: white;
+  color: var(--purple-dark);
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 200ms ease, transform 150ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.how-to-btn:hover { background: #F5F0FF; transform: scale(1.1); }
+
+/* --- How to Use Modal --- */
+.howto-modal {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  border-radius: 24px 24px 0 0;
+  padding: 28px 24px 40px;
+  box-shadow: 0 -8px 40px rgba(168, 85, 247, 0.18);
+  z-index: 100;
+  transform: translateY(100%);
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 88vh;
+  overflow-y: auto;
+}
+.howto-modal.active { transform: translateY(0); }
+
+.howto-close {
+  position: absolute;
+  top: 16px; right: 16px;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #F5F0FF;
+  color: var(--purple-dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 200ms ease;
+}
+.howto-close:hover { background: #EDE9FE; }
+
+.howto-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.howto-emoji { font-size: 32px; display: block; margin-bottom: 8px; }
+.howto-title {
+  font-size: 20px; font-weight: 900;
+  color: var(--text-primary); margin-bottom: 4px;
+}
+.howto-subtitle {
+  font-size: 13px; color: var(--text-secondary); font-weight: 600;
+}
+
+.howto-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.howto-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #FAF8FF;
+  border-radius: 16px;
+  padding: 14px 16px;
+  border: 1.5px solid #EDE9FE;
+}
+
+.step-icon {
+  font-size: 24px;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.howto-step strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.howto-step p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.howto-step em {
+  font-style: normal;
+  color: var(--purple-dark);
+  font-weight: 700;
+}
+
+@media (min-width: 1280px) {
+  .howto-modal {
+    max-width: 480px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100%);
+  }
+  .howto-modal.active { transform: translateX(-50%) translateY(0); }
+}
+
 /* Room screen */
 .room-divider {
   display: flex; align-items: center; gap: 12px;
