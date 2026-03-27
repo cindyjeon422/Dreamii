@@ -2,6 +2,27 @@
    base.css — variables, reset, shared components
    ==================================================== */
 
+/* ── Sparkles ─────────────────────────────────────── */
+.sparkles-text {
+  position: relative;
+  display: inline-block;
+}
+
+.sparkle-dot {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+  z-index: 10;
+  animation: sparkle-pop 0.8s ease-in-out forwards;
+}
+
+@keyframes sparkle-pop {
+  0%   { transform: translate(-50%, -50%) scale(0) rotate(0deg);  opacity: 0; }
+  45%  { transform: translate(-50%, -50%) scale(1) rotate(45deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0) rotate(90deg); opacity: 0; }
+}
+
 :root {
   --pink-bg: #FFD6E8;
   --pink-accent: #FF69B4;

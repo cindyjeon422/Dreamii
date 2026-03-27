@@ -4,6 +4,7 @@ import { fetchRoom, subscribeToRoom, isOwnWrite } from './db.js';
 
 import './components/confirm.js';
 import './components/celebrate.js';
+import { initSparkles } from './components/sparkles.js';
 
 import { init as initRoom }                                   from './screens/room.js';
 import { init as initOnboarding }                             from './screens/onboarding.js';
@@ -16,6 +17,7 @@ import { init as initGoalEditor }                             from './sheets/goa
 import { init as initSettings }                               from './sheets/settings.js';
 
 initRoom(); initDashboard(); initGoals(); initOnboarding(); initDream();
+initSparkles();
 initSavings(); initExpense(); initGoalEditor(); initSettings();
 
 const savedCode = getSavedRoomCode();
@@ -36,6 +38,14 @@ function boot() {
   if (!state.nicknameA || !state.nicknameB) showScreen('onboarding');
   else if (!state.goals.length) showScreen('dream');
   else { showScreen('main'); renderDashboard(); }
+}
+
+// Register service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js')
+      .catch(err => console.warn('SW registration failed:', err));
+  });
 }
 
 function setupRealtime() {
